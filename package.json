@@ -8,7 +8,7 @@
     "install-modules": "node ops.mjs install",
     "start": "node main.mjs",
     "test": "node --test test/*.test.mjs",
-    "nghiem-thu": "node scripts/ghi-luot.mjs"
+    "nghiem-thu": "bizcity-evidence run --kind acceptance --scope full --name dieu-chuyen --repo opensilk-pilot-dieu-chuyen -- node --test test/dieu-chuyen.test.mjs test/nghiep-vu.test.mjs"
   },
   "dependencies": {
     "@bizcity/contracts": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.20/bizcity-contracts-0.8.0-beta.20.tgz",

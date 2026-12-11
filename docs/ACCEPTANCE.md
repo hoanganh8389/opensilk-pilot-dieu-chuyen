@@ -6,6 +6,7 @@
 > Xong = mọi dòng dưới **ĐẠT có bằng chứng**. `SKIP` / `UNKNOWN` / `PARTIAL` / `BLOCKED` không phải ĐẠT. Không sửa số mong đợi cho khớp kết quả phần mềm.
 
 Lượt nghiệm thu: `20261211T154035615Z-0c31d447216c51dd` (`evidence/runs/20261211T154035615Z-0c31d447216c51dd.json`, `bizcity_verification_run@1`, PASS 6/6, commit d559251, cây sạch, Postgres cục bộ). Chạy lại: `TEST_DATABASE_URL=… npm run nghiem-thu`.
+Lượt ghi bằng Evidence Ledger của lõi (`bizcity-evidence run`): `20261211T161720293Z-8f598d722db11896` PASS 6/6 — sổ cục bộ `.bizcity/evidence/`, bản sao `evidence/runs/` khi chốt.
 
 ## 1. Ví dụ có số (BUSINESS-SPEC §4)
 
@@ -43,7 +44,7 @@ Lượt nghiệm thu: `20261211T154035615Z-0c31d447216c51dd` (`evidence/runs/202
 ## 4. Chất lượng mã
 
 - LCQ: **chưa chạy** — repo chưa có `bizcity.code-quality.json` và sổ nợ ban đầu (BLOCKED, mục §5).
-- LOC: nghiệp vụ `modules/dieu-chuyen` 241 (module 126, nghiệp vụ thuần 79, migration 36) + `ke-toan` 25; test 186; công cụ ghi lượt 45. Mã khung tarball-app (main / ops / modules) không đổi trừ 1 dòng import.
+- LOC: nghiệp vụ `modules/dieu-chuyen` 241 (module 126, nghiệp vụ thuần 79, migration 36) + `ke-toan` 25; test 186. Ghi lượt dùng `bizcity-evidence` của lõi (bản tự viết 45 dòng đã xoá). Mã khung tarball-app (main / ops / modules) không đổi trừ 1 dòng import.
 
 ## 5. Không áp dụng / đang chặn
 
