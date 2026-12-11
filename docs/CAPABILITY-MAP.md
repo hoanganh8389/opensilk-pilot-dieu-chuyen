@@ -1,4 +1,4 @@
-# Bản đồ năng lực — <tên app>
+# Bản đồ năng lực — pilot điều chuyển hàng
 
 <!-- [2026-12-11 09:35 PM Johnny Chu - Chu Hoàng Anh] BAS-02 — mẫu tài liệu Business App Starter cho repo nghiệp vụ -->
 
@@ -19,3 +19,7 @@
 | project management |  |  |  | — | — | C | nghiệp vụ của app (kit: outOfScope) |  |  |
 | non-Vietnamese tax and e-invoice rules |  |  |  | — | — | C | nghiệp vụ của app (kit: outOfScope) |  |  |
 | warehouse robotics / WMS beyond stock documents |  |  |  | — | — | C | nghiệp vụ của app (kit: outOfScope) |  |  |
+| Khai module trên Runner | — | "define module" | 0.8.0-beta.20 | OK | `import { defineModule } from '@bizcity/module-sdk'` | REUSE | API module chính thức của lõi; khung tarball-app dùng sẵn |  |  |
+| Hợp đồng chứng từ điều chuyển | §1, §3 | "chuyển kho" / "stock transfer" | 0.8.0-beta.20 | OK | `import { transferDocumentSchema, stockLineSchema } from '@bizcity/contracts'` (+ `TransferDocument`) | chưa quyết — ứng viên REUSE | cần đọc `.d.ts` tại tag: có lô / hạn dùng, hàng đi đường không |  |  |
+| Chống gửi lặp | §5 | "khoá gửi lặp" (**trượt**: ra SECRET_MASK) / "idempotency" | 0.8.0-beta.20 | OK | `import type { ActionIdempotency } from '@bizcity/module-sdk'` — câu tiếng Việt trượt ⇒ đưa vào EVAL của library-agent | chưa quyết — ứng viên REUSE |  |  |  |
+| Lô / hạn dùng trên dòng chuyển | §1 | "lô hạn dùng" / "lot expiry" (**trượt** cả hai) | 0.8.0-beta.20 | NOT_FOUND | chưa thấy qua chỉ mục; `stockLineSchema` có thể mang lô — kiểm source tại tag trước khi kết luận | chưa quyết — A hoặc C |  |  |  |
