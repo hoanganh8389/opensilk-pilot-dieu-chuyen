@@ -1,0 +1,59 @@
+{
+  "schema": "bizcity_capability_learning@1",
+  "record_type": "observation",
+  "id": "opensilk-pilot-dieu-chuyen:obs-0004",
+  "observed_at": "2026-12-11T23:17:00+07:00",
+  "source": {
+    "repo": "opensilk-pilot-dieu-chuyen",
+    "ref": null,
+    "work_item": "BAS-05",
+    "author": "Johnny Chu - Chu Hoàng Anh"
+  },
+  "capability_key": "evidence.record",
+  "trigger": "duplicate",
+  "problem": "Pilot viết scripts/ghi-luot.mjs (45 dòng) ghi bizcity_verification_run@1 trong khi @bizcity/testing đã có `bizcity-evidence run` (Evidence Ledger, ADR-0016). Nguyên nhân: tra \"verification run\" chỉ ra bộ kiểm của bizcity-platform; mẫu ACCEPTANCE của Business App Starter và skill opensilk-init không nêu lệnh ghi lượt.",
+  "context": "Phát hiện khi rà lại 8 tiêu chí Core First / Library First; đã xoá bản trùng, lượt 20261211T161622909Z-fa7c20f61608c795 ghi bằng bizcity-evidence.",
+  "discovery": {
+    "searched": [
+      "verification run",
+      "evidence record command"
+    ],
+    "existing_assets": [
+      "@bizcity/testing bizcity-evidence run",
+      "@bizcity/testing/evidence#recordCommand"
+    ],
+    "result": "found",
+    "why_not_reuse": "Không biết là có (tra sai câu, mẫu không trỏ tới) — đã chuyển sang dùng lại."
+  },
+  "classification_proposed": "CAP-6",
+  "core_first_route_proposed": "none",
+  "scope": {
+    "confirmed_apps": [
+      "opensilk-pilot-dieu-chuyen"
+    ],
+    "potential_apps": [
+      "open-kiot",
+      "open-cake"
+    ]
+  },
+  "alternatives": [
+    "mẫu ACCEPTANCE §3 ghi lệnh `bizcity-evidence run --kind acceptance -- <lệnh test>`",
+    "đồng nghĩa thư viện: ghi lượt / bằng chứng / verification run ↔ evidence record"
+  ],
+  "impact": {
+    "core_change": "no",
+    "new_tables": null,
+    "new_dependencies": null
+  },
+  "evidence_refs": [
+    {
+      "kind": "test",
+      "ref": "20261211T161622909Z-fa7c20f61608c795",
+      "result": "pass",
+      "env": "local"
+    }
+  ],
+  "failure_refs": [],
+  "status": "observed",
+  "case_ref": null
+}
