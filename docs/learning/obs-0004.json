@@ -12,7 +12,7 @@
   "capability_key": "evidence.record",
   "trigger": "duplicate",
   "problem": "Pilot viết scripts/ghi-luot.mjs (45 dòng) ghi bizcity_verification_run@1 trong khi @bizcity/testing đã có `bizcity-evidence run` (Evidence Ledger, ADR-0016). Nguyên nhân: tra \"verification run\" chỉ ra bộ kiểm của bizcity-platform; mẫu ACCEPTANCE của Business App Starter và skill opensilk-init không nêu lệnh ghi lượt.",
-  "context": "Phát hiện khi rà lại 8 tiêu chí Core First / Library First; đã xoá bản trùng, lượt 20261211T161622909Z-fa7c20f61608c795 ghi bằng bizcity-evidence.",
+  "context": "Phát hiện khi rà lại 8 tiêu chí Core First / Library First; đã xoá bản trùng, lượt 20261211T161720293Z-8f598d722db11896 ghi bằng bizcity-evidence.",
   "discovery": {
     "searched": [
       "verification run",
@@ -48,7 +48,7 @@
   "evidence_refs": [
     {
       "kind": "test",
-      "ref": "20261211T161622909Z-fa7c20f61608c795",
+      "ref": "20261211T161720293Z-8f598d722db11896",
       "result": "pass",
       "env": "local"
     }

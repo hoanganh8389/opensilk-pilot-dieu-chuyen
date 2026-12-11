@@ -6,7 +6,7 @@
 > Xong = mọi dòng dưới **ĐẠT có bằng chứng**. `SKIP` / `UNKNOWN` / `PARTIAL` / `BLOCKED` không phải ĐẠT. Không sửa số mong đợi cho khớp kết quả phần mềm.
 
 Lượt nghiệm thu: `20261211T154035615Z-0c31d447216c51dd` (`evidence/runs/20261211T154035615Z-0c31d447216c51dd.json`, `bizcity_verification_run@1`, PASS 6/6, commit d559251, cây sạch, Postgres cục bộ). Chạy lại: `TEST_DATABASE_URL=… npm run nghiem-thu`.
-Lượt ghi bằng Evidence Ledger của lõi (`bizcity-evidence run`): `20261211T161622909Z-fa7c20f61608c795` PASS 6/6 — sổ cục bộ `.bizcity/evidence/`, bản sao `evidence/runs/` khi chốt.
+Lượt ghi bằng Evidence Ledger của lõi (`bizcity-evidence run`): `20261211T161720293Z-8f598d722db11896` PASS 6/6 — sổ cục bộ `.bizcity/evidence/`, bản sao `evidence/runs/` khi chốt.
 
 ## 1. Ví dụ có số (BUSINESS-SPEC §4)
 
