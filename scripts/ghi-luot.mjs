@@ -36,8 +36,8 @@ const luot = {
   started_at: bd.toISOString(), finished_at: new Date(bd.getTime() + ms).toISOString(), duration_ms: ms,
   status: ok ? 'PASS' : 'FAIL', exit_code: r.status,
   reason: ok ? null : { code: coDb ? 'TEST_FAILED' : 'NO_TEST_DB', message: coDb ? 'có ca hỏng hoặc bỏ qua' : 'thiếu TEST_DATABASE_URL — ca CSDL bị bỏ qua' },
-  counts, metrics: [], artifacts: [], relations: { parent_run_id: null, retry_of: null, comparison_run_id: null, supersedes: null, fl: [], cll: [] },
-  provenance: { type: 'machine', tool: 'scripts/ghi-luot.mjs', tool_version: '1', ci_ref: null },
+  counts, metrics: [], artifacts: [], relations: { parent_run_id: null, retry_of: null, comparison_run_id: null, supersedes: null, failure_refs: [], capability_refs: [] },
+  provenance: { type: 'machine', tool: 'scripts/ghi-luot.mjs', tool_version: "1", ci_run_ref: null },
 };
 mkdirSync('evidence/runs', { recursive: true });
 writeFileSync('evidence/runs/' + runId + '.json', JSON.stringify(luot, null, 2) + '\n');
