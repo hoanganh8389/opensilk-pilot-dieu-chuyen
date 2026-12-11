@@ -1,0 +1,63 @@
+{
+  "schema": "bizcity_capability_learning@1",
+  "record_type": "observation",
+  "id": "opensilk-pilot-dieu-chuyen:obs-0005",
+  "observed_at": "2026-12-12T00:05:18+07:00",
+  "source": {
+    "repo": "opensilk-pilot-dieu-chuyen",
+    "ref": null,
+    "work_item": "BAS-05",
+    "author": "Johnny Chu - Chu Hoàng Anh"
+  },
+  "capability_key": "action.branch-scope",
+  "trigger": "extension_gap",
+  "problem": "defineAction khai `branchOf` và lõi kiểm theo `ctx.branchScope`, nhưng trong @bizcity/platform 0.8.0-beta.20 không chỗ nào đặt branchScope từ lần gán theo chi nhánh: lớp quyền theo phạm vi của lõi (core/authz/scope: requireScope, authorizeScoped, lanGanTheoChiNhanh) chưa gắn vào action nào (AUTHZ-16 ghi rõ). Với app trên Runner, `branchOf` luôn cho qua; người dùng chỉ gán một chi nhánh vẫn ghi được phiếu của chi nhánh khác trong cùng đơn vị.",
+  "context": "Pilot điều chuyển: định viết phép thử phạm vi chi nhánh (ACCEPTANCE §5) thì không có cách công khai tạo phiên bị giới hạn chi nhánh.",
+  "discovery": {
+    "searched": [
+      "phân quyền theo chi nhánh",
+      "branch scope assignment",
+      "gán người dùng vào chi nhánh"
+    ],
+    "existing_assets": [
+      "@bizcity/platform/core/authz/scope#requireScope",
+      "#authorizeScoped",
+      "#lanGanTheoChiNhanh",
+      "ActionContext.branchScope"
+    ],
+    "result": "found",
+    "why_not_reuse": "Có lớp quyền theo phạm vi nhưng chưa nối với action (branchOf / ctx.branchScope); app SDK không gọi được requireScope (là preHandler của route)."
+  },
+  "classification_proposed": "CAP-3",
+  "core_first_route_proposed": "A",
+  "scope": {
+    "confirmed_apps": [
+      "opensilk-pilot-dieu-chuyen"
+    ],
+    "potential_apps": [
+      "open-ketoan",
+      "open-kiot",
+      "open-cake"
+    ]
+  },
+  "alternatives": [
+    "Runner đặt auth.branchScope từ lanGanTheoChiNhanh khi đơn vị bật phân quyền theo chi nhánh",
+    "defineAction nhận branchOf ⇒ lõi gọi authorizeScoped với vị trí lấy từ input"
+  ],
+  "impact": {
+    "core_change": "unknown",
+    "new_tables": null,
+    "new_dependencies": null
+  },
+  "evidence_refs": [
+    {
+      "kind": "test",
+      "ref": "20261211T161720293Z-8f598d722db11896",
+      "result": "pass",
+      "env": "local"
+    }
+  ],
+  "failure_refs": [],
+  "status": "observed",
+  "case_ref": null
+}

@@ -21,7 +21,8 @@ async function docPhieu(tx, tenantId, so, khoa) {
   return toApp(r.rows[0]);
 }
 
-async function luu(tx, tenantId, p, doc, buoc) {
+// [2026-12-12 12:03 AM Johnny Chu - Chu Hoàng Anh] BAS-05 — LCQ max-params: chứng từ của bước đi cùng một đối tượng { doc, buoc }
+async function luu(tx, tenantId, p, { doc, buoc }) {
   await sql`UPDATE ${sql.table(`${T}.phieu`)} SET trang_thai = ${p.trangThai}, dong = ${JSON.stringify(p.dong)}::jsonb, lan_nhan = ${p.lanNhan}, updated_at = now()
             WHERE tenant_id = ${tenantId} AND so = ${p.so}`.execute(tx);
   if (doc) await sql`INSERT INTO ${sql.table(`${T}.chung_tu`)} (tenant_id, doc_key, phieu_so, buoc, doc) VALUES (${tenantId}, ${doc.docKey}, ${p.so}, ${buoc}, ${JSON.stringify(doc)}::jsonb)`.execute(tx);
@@ -72,7 +73,7 @@ const ship = defineAction({
   handler: bao(async (ctx, i) => ctx.data.module(async (tx) => {
     const p = xuat(await docPhieu(tx, ctx.tenant.id, i.so, true));
     const doc = chungTu(p, 'xuat', p.dong.map((d) => ({ dong: d, sl: d.xuat })), { ngay: i.ngay });
-    await luu(tx, ctx.tenant.id, p, doc, 'xuat');
+    await luu(tx, ctx.tenant.id, p, { doc, buoc: 'xuat' });
     return { phieu: xem(p), chungTu: doc };
   })),
 });
@@ -87,7 +88,7 @@ const receive = defineAction({
     const p = { ...nhan(truoc, i.dong), lanNhan: truoc.lanNhan + 1 };
     const theo = new Map(i.dong.map((x) => [x.lineKey, x.sl]));
     const doc = chungTu(p, 'nhan', p.dong.map((d) => ({ dong: d, sl: theo.get(d.lineKey) ?? 0 })), { ngay: i.ngay, lan: p.lanNhan });
-    await luu(tx, ctx.tenant.id, p, doc.lines.length ? doc : null, 'nhan');
+    await luu(tx, ctx.tenant.id, p, { doc: doc.lines.length ? doc : null, buoc: 'nhan' });
     return { phieu: xem(p), chungTu: doc.lines.length ? doc : null };
   })),
 });
@@ -101,7 +102,7 @@ const ret = defineAction({
     const conDi = new Map(truoc.dong.map((d) => [d.lineKey, d.xuat === undefined ? 0 : dangDi(d)]));
     const p = tra(truoc);
     const doc = chungTu(p, 'tra', p.dong.map((d) => ({ dong: d, sl: conDi.get(d.lineKey) })), { ngay: i.ngay });
-    await luu(tx, ctx.tenant.id, p, doc, 'tra');
+    await luu(tx, ctx.tenant.id, p, { doc, buoc: 'tra' });
     return { phieu: xem(p), chungTu: doc };
   })),
 });

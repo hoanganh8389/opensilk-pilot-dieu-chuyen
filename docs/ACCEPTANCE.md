@@ -43,13 +43,12 @@ Lượt ghi bằng Evidence Ledger của lõi (`bizcity-evidence run`): `2026121
 
 ## 4. Chất lượng mã
 
-- LCQ: **chưa chạy** — repo chưa có `bizcity.code-quality.json` và sổ nợ ban đầu (BLOCKED, mục §5).
+- LCQ: **ĐẠT** — `bizcity.code-quality.json` (phạm vi `modules/*`, `ke-toan`; ngưỡng như open-kiot: độ phức tạp 10, 4 tham số, 50 dòng / hàm, nhận thức 15, trùng 70 token), sổ nợ ban đầu 0 mục; lượt quét đầu có 1 phát hiện (`luu` 5 tham số) — đã sửa, không ghi nợ. `node .opensilk/bizcity-platform/tools/code-quality-check.mjs check --repo .` ⇒ 0 phát hiện · mới 0.
 - LOC: nghiệp vụ `modules/dieu-chuyen` 241 (module 126, nghiệp vụ thuần 79, migration 36) + `ke-toan` 25; test 186. Ghi lượt dùng `bizcity-evidence` của lõi (bản tự viết 45 dòng đã xoá). Mã khung tarball-app (main / ops / modules) không đổi trừ 1 dòng import.
 
 ## 5. Không áp dụng / đang chặn
 
 | Mục | NOT_APPLICABLE / BLOCKED | Lý do / chờ ai |
 |---|---|---|
-| Tách chi nhánh trong cùng đơn vị (`branchOf`) | PARTIAL | action khai `branchOf` (lõi kiểm); phép thử hiện chỉ có vai quản trị đơn vị — thêm phiên giới hạn chi nhánh ở lượt sau |
-| LCQ | BLOCKED | thêm `bizcity.code-quality.json` + sổ nợ ban đầu (PR riêng) |
+| Tách chi nhánh trong cùng đơn vị (`branchOf`) | BLOCKED (lõi) | action khai `branchOf`, nhưng lõi 0.8.0-beta.20 không đặt `ctx.branchScope` từ lần gán theo chi nhánh (lớp `core/authz/scope` chưa nối vào action — AUTHZ-16) ⇒ không tạo được phiên bị giới hạn để thử; obs-0005 (CAP-3, đề xuất A) |
 | Gửi thật sang Open-Kế toán | NOT_APPLICABLE lần này | BUSINESS-SPEC §8 — dùng kế toán giả kiểm hợp đồng |
