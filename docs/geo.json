@@ -1,0 +1,29 @@
+{
+ "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+ "schema": "opensilk_geo@1",
+ "entity_id": "opensilk-pilot-dieu-chuyen",
+ "derived_from": "opensilk",
+ "kind": "business-app",
+ "name": "opensilk-pilot-dieu-chuyen",
+ "summary": {
+  "en": "Pilot of the Business App Starter (bizcity-platform PHASE-006): stock transfer between two stores on the OpenSilk Universal App Runner, core open-silk 0.8.0-beta.20.",
+  "vi": "Pilot của Business App Starter (bizcity-platform PHASE-006): điều chuyển hàng giữa hai cửa hàng trên Universal App Runner của OpenSilk, lõi open-silk 0.8.0-beta.20."
+ },
+ "domain": "retail",
+ "intents": [
+  "inventory-management"
+ ],
+ "foundations": [
+  {
+   "entity_id": "opensilk",
+   "version": "0.8.0-beta.20"
+  }
+ ],
+ "trust": {
+  "standard": null,
+  "status": "unverified",
+  "evidence_ref": null,
+  "scope": []
+ },
+ "visibility": "public"
+}

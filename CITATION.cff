@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use or cite this pilot, please cite it as below.
+title: "OpenSilk pilot — stock transfer between two stores"
+abstract: "Pilot of the Business App Starter (bizcity-platform PHASE-006): a business app on the OpenSilk Universal App Runner, built by reusing the core and writing only the business part."
+authors:
+  - name: "Johnny Chu - Chu Hoàng Anh"
+license: GPL-2.0-or-later
+repository-code: "https://github.com/hoanganh8389/opensilk-pilot-dieu-chuyen"
+version: "0.0.1"
+date-released: "2026-12-11"
