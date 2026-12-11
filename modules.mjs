@@ -2,6 +2,7 @@
 // [2026-12-07 11:50 AM Johnny Chu - Chu Hoàng Anh] UAR-AT-01 — the static module list and the app's migration source. Add a module = one import line.
 import { fileURLToPath } from 'node:url';
 import hello from './modules/hello/module.mjs';
+import dieuChuyen from './modules/dieu-chuyen/module.mjs';
 
-export const modules = [hello];
+export const modules = [hello, dieuChuyen];
 export const migrations = [{ name: 'tarball-app', dir: fileURLToPath(new URL('./migrations', import.meta.url)) }];
