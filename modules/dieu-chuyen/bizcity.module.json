@@ -1,0 +1,21 @@
+{
+  "contract": "bizcity_module@1",
+  "id": "pilot.dieu-chuyen",
+  "key": "dieu-chuyen",
+  "kind": "module",
+  "version": "0.1.0",
+  "label": "Điều chuyển hàng",
+  "description": "Phiếu điều chuyển hàng giữa hai cửa hàng: lập, xuất, nhận một phần, trả phần còn đi đường; gửi chứng từ transfer cho Open-Kế toán (chủ tồn kho và sổ).",
+  "owners": ["@hoanganh8389"],
+  "standard": "^1.0",
+  "requires": { "capabilities": [] },
+  "actions": [
+    "dieu-chuyen.phieu.create",
+    "dieu-chuyen.phieu.ship",
+    "dieu-chuyen.phieu.receive",
+    "dieu-chuyen.phieu.return",
+    "dieu-chuyen.phieu.get",
+    "dieu-chuyen.outbox.list"
+  ],
+  "data": { "schema": "mod_dieu_chuyen", "tables": ["phieu", "chung_tu"] }
+}

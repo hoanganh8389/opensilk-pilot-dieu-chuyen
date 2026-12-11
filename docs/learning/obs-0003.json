@@ -1,0 +1,61 @@
+{
+  "schema": "bizcity_capability_learning@1",
+  "record_type": "observation",
+  "id": "opensilk-pilot-dieu-chuyen:obs-0003",
+  "observed_at": "2026-12-11T22:44:09+07:00",
+  "source": {
+    "repo": "opensilk-pilot-dieu-chuyen",
+    "ref": null,
+    "work_item": "BAS-05",
+    "author": "Johnny Chu - Chu Hoàng Anh"
+  },
+  "capability_key": "runtime.role.env",
+  "trigger": "verification_gap",
+  "problem": "Vai chạy của app được tạo ở bước migrate theo APP_RUNTIME_ROLE, còn lúc chạy dùng DB_SET_ROLE — hai tên cho cùng một vai. Chỉ đặt DB_SET_ROLE ⇒ vai không được tạo ⇒ database fail; không đặt gì ⇒ DEGRADED (role warn). Khung tarball-app không nói điều này. Ngoài ra app chưa có bộ ghi bizcity_verification_run@1 (chỉ có bộ kiểm) nên pilot tự viết scripts/ghi-luot.mjs.",
+  "context": "Smoke BAS-05: READY READY chỉ khi đặt cả hai biến.",
+  "discovery": {
+    "searched": [
+      "DB_SET_ROLE",
+      "APP_RUNTIME_ROLE",
+      "verification run recorder"
+    ],
+    "existing_assets": [
+      "ensureRuntimeRole (migrate)",
+      "verification-run-check.mjs"
+    ],
+    "result": "found",
+    "why_not_reuse": "Có, nhưng cấu hình rời; bộ ghi lượt cho app chưa có."
+  },
+  "classification_proposed": "CAP-6",
+  "core_first_route_proposed": "none",
+  "scope": {
+    "confirmed_apps": [
+      "opensilk-pilot-dieu-chuyen"
+    ],
+    "potential_apps": [
+      "open-kiot",
+      "open-cake"
+    ]
+  },
+  "alternatives": [
+    "khung tarball-app: .env.example có cả hai biến cùng giá trị",
+    "lõi đọc DB_SET_ROLE làm mặc định cho runtimeRole",
+    "bộ ghi lượt dùng chung trong kit"
+  ],
+  "impact": {
+    "core_change": "unknown",
+    "new_tables": null,
+    "new_dependencies": null
+  },
+  "evidence_refs": [
+    {
+      "kind": "test",
+      "ref": "20261211T154035615Z-0c31d447216c51dd",
+      "result": "pass",
+      "env": "local"
+    }
+  ],
+  "failure_refs": [],
+  "status": "observed",
+  "case_ref": null
+}

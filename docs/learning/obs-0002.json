@@ -1,0 +1,60 @@
+{
+  "schema": "bizcity_capability_learning@1",
+  "record_type": "observation",
+  "id": "opensilk-pilot-dieu-chuyen:obs-0002",
+  "observed_at": "2026-12-11T22:44:09+07:00",
+  "source": {
+    "repo": "opensilk-pilot-dieu-chuyen",
+    "ref": null,
+    "work_item": "BAS-05",
+    "author": "Johnny Chu - Chu Hoàng Anh"
+  },
+  "capability_key": "testing.session",
+  "trigger": "not_found",
+  "problem": "@bizcity/testing có freshDb / addTenant / testServer nhưng không có hàm tạo phiên đăng nhập; app phải gọi signSession nội bộ của @bizcity/platform và tự biết tid phải là chuỗi (số ⇒ 401 không rõ lý do).",
+  "context": "test/_phien.mjs của pilot, dấu @bizcity-core-candidate.",
+  "discovery": {
+    "searched": [
+      "signSession",
+      "test auth",
+      "@bizcity/testing exports"
+    ],
+    "existing_assets": [
+      "@bizcity/platform/core/security/tokens signSession (nội bộ)"
+    ],
+    "result": "not_found",
+    "why_not_reuse": "Không có API công khai; signSession là đường dẫn nội bộ, có thể đổi giữa các bản."
+  },
+  "classification_proposed": "CAP-3",
+  "core_first_route_proposed": "B",
+  "scope": {
+    "confirmed_apps": [
+      "opensilk-pilot-dieu-chuyen"
+    ],
+    "potential_apps": [
+      "open-kiot",
+      "open-cake",
+      "open-ketoan"
+    ]
+  },
+  "alternatives": [
+    "@bizcity/testing thêm loginAs(url, tenantId, { role })",
+    "giữ helper trong app (B) tới khi lõi có"
+  ],
+  "impact": {
+    "core_change": "unknown",
+    "new_tables": null,
+    "new_dependencies": null
+  },
+  "evidence_refs": [
+    {
+      "kind": "test",
+      "ref": "20261211T154035615Z-0c31d447216c51dd",
+      "result": "pass",
+      "env": "local"
+    }
+  ],
+  "failure_refs": [],
+  "status": "observed",
+  "case_ref": null
+}

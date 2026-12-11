@@ -1,0 +1,59 @@
+{
+  "schema": "bizcity_capability_learning@1",
+  "record_type": "observation",
+  "id": "opensilk-pilot-dieu-chuyen:obs-0001",
+  "observed_at": "2026-12-11T22:44:09+07:00",
+  "source": {
+    "repo": "opensilk-pilot-dieu-chuyen",
+    "ref": null,
+    "work_item": "BAS-05",
+    "author": "Johnny Chu - Chu Hoàng Anh"
+  },
+  "capability_key": "contracts.documents.reexport",
+  "trigger": "extension_gap",
+  "problem": "Module viết bằng @bizcity/module-sdk cần kiểm chứng từ transfer trước khi đưa vào hàng chờ, nhưng module-sdk không xuất lại transferDocumentSchema; app phải thêm phụ thuộc @bizcity/contracts.",
+  "context": "Pilot điều chuyển hai cửa hàng (BAS-05), lõi 0.8.0-beta.20.",
+  "discovery": {
+    "searched": [
+      "transfer schema",
+      "chuyển kho",
+      "@bizcity/module-sdk exports"
+    ],
+    "existing_assets": [
+      "@bizcity/contracts transferDocumentSchema"
+    ],
+    "result": "found",
+    "why_not_reuse": "Có dùng lại — nhưng qua gói thứ hai; khung tarball-app và kit không kéo @bizcity/contracts."
+  },
+  "classification_proposed": "CAP-6",
+  "core_first_route_proposed": "none",
+  "scope": {
+    "confirmed_apps": [
+      "opensilk-pilot-dieu-chuyen"
+    ],
+    "potential_apps": [
+      "open-kiot",
+      "open-cake"
+    ]
+  },
+  "alternatives": [
+    "module-sdk xuất lại hợp đồng chứng từ",
+    "ghi vào khung tarball-app + skill: chứng từ kế toán lấy ở @bizcity/contracts"
+  ],
+  "impact": {
+    "core_change": "unknown",
+    "new_tables": null,
+    "new_dependencies": 1
+  },
+  "evidence_refs": [
+    {
+      "kind": "test",
+      "ref": "20261211T154035615Z-0c31d447216c51dd",
+      "result": "pass",
+      "env": "local"
+    }
+  ],
+  "failure_refs": [],
+  "status": "observed",
+  "case_ref": null
+}

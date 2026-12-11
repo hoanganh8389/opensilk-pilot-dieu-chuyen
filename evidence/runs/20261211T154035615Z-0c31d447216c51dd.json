@@ -1,0 +1,83 @@
+{
+  "schema": "bizcity_verification_run@1",
+  "run_id": "20261211T154035615Z-0c31d447216c51dd",
+  "repo": "opensilk-pilot-dieu-chuyen",
+  "app_id": "opensilk-pilot-dieu-chuyen",
+  "scope": {
+    "mode": "full",
+    "name": "acceptance",
+    "checks": [
+      "test/dieu-chuyen.test.mjs",
+      "test/nghiep-vu.test.mjs"
+    ],
+    "filter": null
+  },
+  "kind": "acceptance",
+  "runner": "node:test",
+  "runner_version": "v24.15.0",
+  "source": {
+    "commit": "d559251ebc75384e3a947cecea45f6b39a5340ef",
+    "dirty": false,
+    "source_digest": null,
+    "lock_digest": "sha256:2b745ffbf8e5ca38908055f4bdc5e5f72738e6fd9234bdefd34c108c07c68844",
+    "artifact_digest": null,
+    "core_version": "0.8.0-beta.20",
+    "app_version": null
+  },
+  "recipe": {
+    "command": [
+      "node",
+      "--test",
+      "test/dieu-chuyen.test.mjs",
+      "test/nghiep-vu.test.mjs"
+    ],
+    "config_digest": "sha256:d2cf212894ed44f6904876c0e6a978333182be29f056230336f0a7546440d722",
+    "test_digest": "sha256:1558c88fbce78a7c575d49dcd0216a3d494ae1eb73634f085fa3d65abde10361",
+    "fixture_digest": null,
+    "missing": [
+      "source_digest"
+    ]
+  },
+  "environment": {
+    "type": "local",
+    "os": "win32",
+    "arch": "x64",
+    "runtime": "node 24.15.0",
+    "db_engine": "postgres",
+    "db_version": null,
+    "profile": null,
+    "machine_class": null,
+    "workload": null
+  },
+  "started_at": "2026-12-11T15:40:35.615Z",
+  "finished_at": "2026-12-11T15:40:40.679Z",
+  "duration_ms": 5064,
+  "status": "PASS",
+  "exit_code": 0,
+  "reason": null,
+  "counts": {
+    "level": "case",
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0,
+    "cancelled": 0
+  },
+  "metrics": [],
+  "artifacts": [],
+  "relations": {
+    "parent_run_id": null,
+    "retry_of": null,
+    "comparison_run_id": null,
+    "supersedes": null,
+    "failure_refs": [],
+    "capability_refs": []
+  },
+  "provenance": {
+    "type": "machine",
+    "tool": "scripts/ghi-luot.mjs",
+    "tool_version": "1",
+    "ci_run_ref": null
+  }
+}
