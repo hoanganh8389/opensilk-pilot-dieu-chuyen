@@ -1,36 +1,54 @@
-# Nghiệm thu — <tên app>
+# Nghiệm thu — Điều chuyển hàng giữa hai cửa hàng
 
 <!-- [2026-12-11 09:35 PM Johnny Chu - Chu Hoàng Anh] BAS-02 — mẫu tài liệu Business App Starter cho repo nghiệp vụ -->
+<!-- [2026-12-11 10:43 PM Johnny Chu - Chu Hoàng Anh] BAS-05 — kết quả pilot trên lõi 0.8.0-beta.20 -->
 
 > Xong = mọi dòng dưới **ĐẠT có bằng chứng**. `SKIP` / `UNKNOWN` / `PARTIAL` / `BLOCKED` không phải ĐẠT. Không sửa số mong đợi cho khớp kết quả phần mềm.
 
-## 1. Ví dụ có số (từ BUSINESS-SPEC §4)
+Lượt nghiệm thu: `20261211T154035615Z-0c31d447216c51dd` (`evidence/runs/20261211T154035615Z-0c31d447216c51dd.json`, `bizcity_verification_run@1`, PASS 6/6, commit d559251, cây sạch, Postgres cục bộ). Chạy lại: `TEST_DATABASE_URL=… npm run nghiem-thu`.
+
+## 1. Ví dụ có số (BUSINESS-SPEC §4)
 
 | # | Ví dụ | Phép thử | Kết quả | Bằng chứng (run_id) |
 |---|---|---|---|---|
-| 1 | | | ☐ | |
+| 1–3 | A 20 → chuyển 8 → B nhận 6 → trả 2 ⇒ A 14, B 6, đi đường 0, tổng 20, phiếu đóng | `test/dieu-chuyen.test.mjs` "ví dụ BUSINESS-SPEC §4" — gọi HTTP thật, áp 3 chứng từ (kiểm bằng `transferDocumentSchema`) lên kế toán giả | ✅ ĐẠT | 20261211T154035615Z-0c31d447216c51dd |
+| 4 | nhận 4 rồi 2 ⇒ hai chứng từ nhận riêng | "nhận làm hai lần …" | ✅ ĐẠT | 20261211T154035615Z-0c31d447216c51dd |
+| — | luật nghiệp vụ thuần (xuất / nhận / trả / đi đường) | `test/nghiep-vu.test.mjs` | ✅ ĐẠT | 20261211T154035615Z-0c31d447216c51dd |
 
 ## 2. Ca phải bị từ chối (BUSINESS-SPEC §5) và bất biến
 
 | # | Ca | Phép thử | Kết quả |
 |---|---|---|---|
-| 1 | gửi lặp cùng khoá ⇒ ghi một lần | | ☐ |
-| 2 | khác đơn vị / chi nhánh ⇒ từ chối, không tác dụng phụ | | ☐ |
-| 3 | thử ghi sổ kế toán trực tiếp ⇒ bị chặn | | ☐ |
+| 1 | gửi lặp cùng khoá ⇒ ghi một lần | xuất hai lần cùng Idempotency-Key ⇒ cùng kết quả, hàng chờ vẫn 3 chứng từ | ✅ ĐẠT |
+| 2 | khác đơn vị ⇒ không thấy, không tác dụng phụ | đơn vị B: phiếu 404, hàng chờ rỗng | ✅ ĐẠT |
+| 3 | thử ghi sổ kế toán trực tiếp ⇒ bị chặn | NOT_APPLICABLE — module chỉ khai `sideEffects: ['documents']`, không có đường ghi sổ; chỉ phát chứng từ | — |
+| 4 | nhận quá số đi đường ⇒ 400, không đổi gì | "nhận quá số đi đường bị từ chối" | ✅ ĐẠT |
+| 5 | ghi thiếu Idempotency-Key ⇒ 400 | "… ghi thiếu Idempotency-Key ⇒ 400" | ✅ ĐẠT |
+| 6 | chưa đăng nhập ⇒ 401 | "thiếu đăng nhập ⇒ 401" | ✅ ĐẠT |
 
-Phép thử bất biến quan trọng phải **đỏ khi cố tình làm sai** (đột biến) — ghi đã thử.
+**Đột biến đã thử** (sửa mã rồi chạy lại, rồi trả về):
+
+| Đột biến | Kết quả |
+|---|---|
+| `tra` trong nghiệp vụ thuần sai số | đỏ (nghiep-vu.test) |
+| lần nhận không tăng (`lanNhan`) ⇒ trùng docKey | đỏ — sau khi thêm ca 4 (trước đó sống sót) |
+| action ghi đổi `idempotency: 'natural'` | đỏ — sau khi thêm ca §2.5 (trước đó sống sót) |
+| hàng chờ bỏ lọc `tenant_id` | **sống sót — đúng**: RLS của lõi vẫn chặn đơn vị B (lớp bảo vệ thứ hai, có chứng cứ) |
 
 ## 3. Chạy thật
 
-- Smoke: app khởi động trên Universal App Runner, readiness `READY` — <lệnh, kết quả>.
-- Bằng chứng: `bizcity_verification_run@1` — run_id, SHA, bản lõi, lệnh, môi trường. CI khoá thì ghi rõ là chạy cục bộ.
+- Smoke (cục bộ, 2026-12-11): CSDL trống → `APP_RUNTIME_ROLE=pilot_app node ops.mjs migrate` → `node ops.mjs install` → `DB_SET_ROLE=pilot_app node main.mjs` ⇒ `READY READY`; `/api/v1/system/health/ready` database / role / schema / modules = pass. Chưa đặt `APP_RUNTIME_ROLE` lúc migrate ⇒ DEGRADED (role warn) — xem obs-0003.
+- Bằng chứng: `20261211T154035615Z-0c31d447216c51dd` (cục bộ; CI chưa có CSDL).
 
 ## 4. Chất lượng mã
 
-- LCQ: không thêm / tăng nợ (`bizcity_code_quality@1`), phạm vi quét ghi rõ.
-- LOC nghiệp vụ / tổng LOC cùng phạm vi — đo trước / sau.
+- LCQ: **chưa chạy** — repo chưa có `bizcity.code-quality.json` và sổ nợ ban đầu (BLOCKED, mục §5).
+- LOC: nghiệp vụ `modules/dieu-chuyen` 241 (module 126, nghiệp vụ thuần 79, migration 36) + `ke-toan` 25; test 186; công cụ ghi lượt 45. Mã khung tarball-app (main / ops / modules) không đổi trừ 1 dòng import.
 
 ## 5. Không áp dụng / đang chặn
 
 | Mục | NOT_APPLICABLE / BLOCKED | Lý do / chờ ai |
 |---|---|---|
+| Tách chi nhánh trong cùng đơn vị (`branchOf`) | PARTIAL | action khai `branchOf` (lõi kiểm); phép thử hiện chỉ có vai quản trị đơn vị — thêm phiên giới hạn chi nhánh ở lượt sau |
+| LCQ | BLOCKED | thêm `bizcity.code-quality.json` + sổ nợ ban đầu (PR riêng) |
+| Gửi thật sang Open-Kế toán | NOT_APPLICABLE lần này | BUSINESS-SPEC §8 — dùng kế toán giả kiểm hợp đồng |
