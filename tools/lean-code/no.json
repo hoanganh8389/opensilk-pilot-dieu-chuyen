@@ -1,0 +1,8 @@
+{
+  "_note": "Sổ nợ chất lượng mã (bizcity_code_quality@1, tools/code-quality-check.mjs của bizcity-platform): phát hiện đã biết, khớp theo dấu vân. Chỉ được GIẢM (debt --shrink); thêm nợ hay đổi chính sách cần PR có người duyệt. CI không tự ghi tệp này.",
+  "schema": "bizcity_code_quality_debt@1",
+  "policy_hash": "fa93703e3c703cda994ff1461c812248ce99c1b39a934bce5e58f461cc8759f1",
+  "scope_hash": "2824b2a517fa0954c41095e0970e5886f8b23520641ca8e83eedd1969dfaac00",
+  "sha": "39e61bc5adcf39f430cde5d405554c10f1f2ef2f",
+  "known": []
+}

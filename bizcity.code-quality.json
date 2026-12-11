@@ -1,0 +1,33 @@
+{
+  "schema": "bizcity_code_quality_policy@1",
+  "repo": "opensilk-pilot-dieu-chuyen",
+  "policy_version": "2026-12-12.pilot-1",
+  "paths": [
+    "modules/*",
+    "ke-toan"
+  ],
+  "exclude": [
+    "**/node_modules/**",
+    "**/test/**",
+    "**/*.test.*",
+    "**/migrations/**"
+  ],
+  "tools_dir": "tools/lean-code",
+  "debt": "tools/lean-code/no.json",
+  "timeout_s": 600,
+  "analyzers": {
+    "eslint": {
+      "rules": {
+        "complexity": ["warn", 10],
+        "max-depth": ["warn", 3],
+        "max-params": ["warn", 4],
+        "max-lines-per-function": ["warn", { "max": 50, "skipBlankLines": true, "skipComments": true }],
+        "sonarjs/cognitive-complexity": ["warn", 15]
+      }
+    },
+    "jscpd": {
+      "min_tokens": 70,
+      "formats": ["javascript"]
+    }
+  }
+}
