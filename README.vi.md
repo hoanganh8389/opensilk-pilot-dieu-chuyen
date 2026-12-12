@@ -43,7 +43,7 @@ Phát triển nhanh. Tin cậy. Kết nối xuyên suốt.
 
 **[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/opensilk-pilot-dieu-chuyen/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
+⭐ [Star OpenSilk trên GitHub](https://github.com/hoanganh8389/open-silk) · [Báo lỗi](https://github.com/hoanganh8389/opensilk-pilot/issues) — Được xây dựng công khai bởi nhóm OpenSilk.
 
 <sub>90% là mục tiêu thiết kế cho phần nền móng dùng lại được.</sub>
 <!-- opensilk:footer:end -->

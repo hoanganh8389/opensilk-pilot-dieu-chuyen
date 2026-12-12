@@ -45,7 +45,7 @@ One Business Document. One App. 10 Minutes.
 
 **[Powered by OpenSilk](https://github.com/hoanganh8389/open-silk).**
 
-⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/opensilk-pilot-dieu-chuyen/issues) — Built in the open by the OpenSilk maintainers.
+⭐ [Star OpenSilk on GitHub](https://github.com/hoanganh8389/open-silk) · [Report an issue](https://github.com/hoanganh8389/opensilk-pilot/issues) — Built in the open by the OpenSilk maintainers.
 
 <sub>90% is our design target for the reusable foundation.</sub>
 <!-- opensilk:footer:end -->

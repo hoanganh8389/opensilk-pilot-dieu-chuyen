@@ -1,5 +1,5 @@
 {
-  "name": "opensilk-pilot-dieu-chuyen",
+  "name": "opensilk-pilot",
   "private": true,
   "type": "module",
   "description": "Pilot Business App Starter (bizcity-platform PHASE-006 BAS-05): điều chuyển hàng giữa hai cửa hàng trên Universal App Runner, lõi open-silk 0.8.0-beta.20.",
@@ -8,7 +8,7 @@
     "install-modules": "node ops.mjs install",
     "start": "node main.mjs",
     "test": "node --test test/*.test.mjs",
-    "nghiem-thu": "bizcity-evidence run --kind acceptance --scope full --name dieu-chuyen --repo opensilk-pilot-dieu-chuyen -- node --test test/dieu-chuyen.test.mjs test/nghiep-vu.test.mjs"
+    "nghiem-thu": "bizcity-evidence run --kind acceptance --scope full --name dieu-chuyen --repo opensilk-pilot -- node --test test/dieu-chuyen.test.mjs test/nghiep-vu.test.mjs"
   },
   "dependencies": {
     "@bizcity/contracts": "https://github.com/hoanganh8389/open-silk/releases/download/v0.8.0-beta.20/bizcity-contracts-0.8.0-beta.20.tgz",
