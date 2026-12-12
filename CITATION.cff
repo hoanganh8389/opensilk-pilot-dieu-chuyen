@@ -5,6 +5,6 @@ abstract: "Pilot of the Business App Starter (bizcity-platform PHASE-006): a bus
 authors:
   - name: "Johnny Chu - Chu Hoàng Anh"
 license: GPL-2.0-or-later
-repository-code: "https://github.com/hoanganh8389/opensilk-pilot-dieu-chuyen"
+repository-code: "https://github.com/hoanganh8389/opensilk-pilot"
 version: "0.0.1"
 date-released: "2026-12-11"

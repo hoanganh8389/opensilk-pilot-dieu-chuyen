@@ -1,6 +1,6 @@
 {
   "schema": "bizcity_code_quality_policy@1",
-  "repo": "opensilk-pilot-dieu-chuyen",
+  "repo": "opensilk-pilot",
   "policy_version": "2026-12-12.pilot-1",
   "paths": [
     "modules/*",

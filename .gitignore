@@ -1,4 +1,6 @@
 .opensilk/
 node_modules/
 data/
-.bizcity/
+.bizcity/*
+!.bizcity/open-agent.json
+!.bizcity/receipts/
